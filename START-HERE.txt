@@ -1,0 +1,97 @@
+WORKORA TASK KIT
+Cyber Security - Task 2 of 7: Port Status Checker
+============================================================================
+
+WHAT THIS TASK IS ABOUT
+-----------------------
+You will build Port Check: a command-line tool that tries the TCP ports of a
+computer and says which are open, closed or filtered. It tries many ports at
+the same time, reads what each open port says first, will not scan the
+internet without your say-so, and saves a log of every scan. Five practice
+services on your own computer give it something to find.
+
+IN THIS KIT
+-----------
+- START-HERE.txt
+    This guide. Read it first.
+- 2-port-check-guide.pdf
+    What you will build, what a computer answers when you try a port, why
+    Windows needs a longer timeout, scanning responsibly, step-by-step help
+    for every TODO (the port list, where a target is, trying one port, many
+    ports at once, banners you can safely print, the log), what a scan
+    cannot tell you, testing, GitHub and the README.
+- starter/
+    The project to build on: scanner.py (the scanning: your six TODOs),
+    portcheck.py (the command line, done), practice_server.py (five made-up
+    services on your own computer, done), check.py (checks your code: python
+    check.py) and README.md (fill it in for GitHub).
+
+HOW TO WORK THROUGH IT
+----------------------
+1.  Read 2-port-check-guide.pdf up to "Get the starter running".
+2.  Install Python 3.10 or newer. Open the starter folder in a terminal and
+    run python check.py: 2 of the 16 checks pass at the start.
+3.  In scanner.py, read the port list (TODO 1) and find where the target is
+    (TODO 2).
+4.  Try one port (TODO 3), then many at the same time (TODO 4).
+5.  Make banners safe to print (TODO 5) and write the log (TODO 6). Run
+    python check.py after each.
+6.  Start practice_server.py, scan it with --banner and --log, work through
+    the test plan, take the screenshots, fill in README.md and push the
+    project to GitHub with scan-log.txt.
+
+WHAT TO HAND IN
+---------------
+- Your GitHub repository link, with scan-log.txt from the practice scan and
+  the screenshots in the README.
+- Make your GitHub repository public, then open the link in a private
+  (incognito) window before you submit. If GitHub shows "404", the reviewer
+  cannot open it either.
+
+QUICK CHECK BEFORE YOU SUBMIT
+-----------------------------
+[ ] python check.py passes all 16 checks.
+[ ] The practice scan finds the five services with their banners, and closed
+    ports are not called filtered.
+[ ] The log has the start time with its time zone, the target, the settings,
+    the totals and every port that answered.
+[ ] README.md has the screenshots, how to run it and what you learned.
+
+TRUSTED PLACES TO LOOK THINGS UP
+--------------------------------
+- Python docs: socket
+    https://docs.python.org/3/library/socket.html
+    create_connection(), timeouts and the errors a connection attempt can
+    raise.
+- Python docs: concurrent.futures
+    https://docs.python.org/3/library/concurrent.futures.html
+    ThreadPoolExecutor and as_completed(), for trying many ports at the same
+    time.
+- Python docs: ipaddress
+    https://docs.python.org/3/library/ipaddress.html
+    Address ranges, is_loopback, and the ranges is_private counts.
+- Nmap: port scanning basics
+    https://nmap.org/book/man-port-scanning-basics.html
+    The port states the best-known scanner reports, and what each one means.
+- RFC 5737: addresses for documentation
+    https://www.rfc-editor.org/rfc/rfc5737
+    Why 192.0.2.x, 198.51.100.x and 203.0.113.x are kept for examples like
+    the ones in this kit.
+- IANA: service names and port numbers
+    https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml
+    The official list of which service usually uses which port.
+
+PLEASE NOTE
+-----------
+- The starter needs Python 3.10 or newer and nothing else: it uses only the
+  standard library.
+- The practice services listen on 127.0.0.1 only, so nothing outside your
+  computer can reach them. check.py starts and stops its own copies.
+- Use these tools only on your own computer, your own accounts and practice
+  data, or where you have written permission. The practice files are made up
+  for this kit.
+
+----------------------------------------------------------------------------
+Workora made these files for internship practice. The people, patients,
+companies and events in them are made up. You may keep your finished work in
+your portfolio.
